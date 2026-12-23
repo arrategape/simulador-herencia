@@ -27,7 +27,7 @@
   .col{flex:1 1 230px}
   button.accion{font:inherit;font-weight:bold;padding:10px 18px;margin:10px 8px 4px 0;border-radius:6px;border:2px solid var(--acento);background:var(--acento);color:var(--acento-texto);cursor:pointer}
   button.sec{background:#fff;color:var(--acento)}
-  :focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+  :focus-visible{outline:3px solid #b35c00;outline-offset:2px}
   table{border-collapse:collapse;margin:8px 0}
   caption{text-align:left;font-weight:bold;padding:4px 0}
   th,td{border:2px solid var(--borde);padding:8px 14px;text-align:center;min-width:64px}
@@ -36,6 +36,10 @@
   .resultado h3{margin:10px 0 4px;font-size:1.05rem;color:var(--ok)}
   ul{margin:4px 0 4px 20px;padding:0}
   .vacio{color:#444;font-style:italic}
+  .resultado h2{margin:10px 0 4px;font-size:1.15rem;color:var(--ok)}
+  details{margin:10px 0;background:var(--suave);border-radius:6px;padding:8px 12px}
+  summary{cursor:pointer;font-weight:bold}
+  .error{color:var(--aviso);font-weight:bold}
   .pie{margin-top:22px;font-size:.85rem;color:#333;border-top:1px solid var(--borde);padding-top:8px}
   .oculto{display:none}
 </style>
@@ -57,11 +61,11 @@
     <div class="fila">
       <div class="col"><fieldset><legend>Progenitor 1</legend>
         <label for="g1">Genotipo</label>
-        <select id="g1"><option>AA</option><option selected>Aa</option><option>aa</option></select>
+        <select id="g1"><option value="">Elige…</option><option>AA</option><option>Aa</option><option>aa</option></select>
       </fieldset></div>
       <div class="col"><fieldset><legend>Progenitor 2</legend>
         <label for="g2">Genotipo</label>
-        <select id="g2"><option>AA</option><option selected>Aa</option><option>aa</option></select>
+        <select id="g2"><option value="">Elige…</option><option>AA</option><option>Aa</option><option>aa</option></select>
       </fieldset></div>
     </div>
     <button type="button" class="accion" id="simular1">Simular cruce</button>
@@ -75,15 +79,15 @@
     <div class="fila">
       <div class="col"><fieldset><legend>Progenitor 1</legend>
         <label for="abo1">Genotipo del grupo (ABO)</label>
-        <select id="abo1"><option>AA</option><option selected>AO</option><option>BB</option><option>BO</option><option>AB</option><option>OO</option></select>
+        <select id="abo1"><option value="">Elige…</option><option>AA</option><option>AO</option><option>BB</option><option>BO</option><option>AB</option><option>OO</option></select>
         <label for="rh1" class="rhcampo">Genotipo del factor Rh</label>
-        <select id="rh1" class="rhcampo"><option>RR</option><option selected>Rr</option><option>rr</option></select>
+        <select id="rh1" class="rhcampo"><option value="">Elige…</option><option>RR</option><option>Rr</option><option>rr</option></select>
       </fieldset></div>
       <div class="col"><fieldset><legend>Progenitor 2</legend>
         <label for="abo2">Genotipo del grupo (ABO)</label>
-        <select id="abo2"><option>AA</option><option>AO</option><option>BB</option><option selected>BO</option><option>AB</option><option>OO</option></select>
+        <select id="abo2"><option value="">Elige…</option><option>AA</option><option>AO</option><option>BB</option><option>BO</option><option>AB</option><option>OO</option></select>
         <label for="rh2" class="rhcampo">Genotipo del factor Rh</label>
-        <select id="rh2" class="rhcampo"><option>RR</option><option selected>Rr</option><option>rr</option></select>
+        <select id="rh2" class="rhcampo"><option value="">Elige…</option><option>RR</option><option>Rr</option><option>rr</option></select>
       </fieldset></div>
     </div>
     <p><label style="display:inline"><input type="checkbox" id="usarRh" checked> Incluir también el factor Rh</label></p>
@@ -94,21 +98,21 @@
 
   <!-- PANEL 3 -->
   <section role="tabpanel" id="panel3" aria-labelledby="tab3" class="oculto">
-    <p class="nota">Elige el grupo sanguíneo de los dos progenitores y el del hijo o la hija. El simulador te dice con qué genotipos de los progenitores es posible, y con qué probabilidad. Ejemplo del reto: progenitores A y B, hijo O.</p>
+    <p class="nota">Elige el grupo sanguíneo de los dos progenitores y el del hijo o la hija. El simulador te dice con qué genotipos de los progenitores es posible, y con qué probabilidad.</p>
     <div class="fila">
       <div class="col"><label for="f1">Grupo del progenitor 1</label>
-        <select id="f1"><option selected>A</option><option>B</option><option>AB</option><option>O</option></select></div>
+        <select id="f1"><option value="">Elige…</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></div>
       <div class="col"><label for="f2">Grupo del progenitor 2</label>
-        <select id="f2"><option>A</option><option selected>B</option><option>AB</option><option>O</option></select></div>
+        <select id="f2"><option value="">Elige…</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></div>
       <div class="col"><label for="fh">Grupo del hijo o la hija</label>
-        <select id="fh"><option>A</option><option>B</option><option>AB</option><option selected>O</option></select></div>
+        <select id="fh"><option value="">Elige…</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></div>
     </div>
     <button type="button" class="accion" id="simular3">Buscar genotipos posibles</button>
     <button type="button" class="accion sec" id="limpiar3">Borrar resultado</button>
     <div id="res3" aria-live="polite"></div>
   </section>
 
-  <p class="pie">Material propio para una experiencia digital de aprendizaje de Biología y Geología (4.º ESO). No recoge ni envía ningún dato. Funciona sin conexión a Internet. Licencia: CC BY-SA 4.0.</p>
+  <p class="pie">Material creado con ayuda de IA para una experiencia digital de aprendizaje de Biología y Geología (4.º ESO). No recoge ni envía ningún dato. Se puede descargar y usar sin conexión. Licencia: CC BY-SA 4.0.</p>
 </main>
 
 <script>
@@ -151,25 +155,38 @@
     return h+'</ul>';
   }
 
+  function faltan(ids,destino){
+    var v=ids.some(function(id){return !$(id).value});
+    if(v)$(destino).innerHTML='<p class="error">Antes de simular, elige una opción en todos los desplegables.</p>';
+    return v;
+  }
+  function explica(puntos){
+    return '<details><summary>Ya he intentado explicarlo: ver por qué sale este resultado</summary><ul><li>'+puntos.join('</li><li>')+'</li></ul></details>';
+  }
+  var REVISA='<p>Compara con tu predicción. Si no coincide, revisa en este orden: 1) los alelos que puede transmitir cada progenitor, 2) las cuatro casillas del cuadro, 3) qué alelo manda en el fenotipo. Anota en la ficha qué esperabas, qué ha salido y cómo lo corriges.</p>';
+
   /* ---------- Panel 1 ---------- */
   function sim1(){
+    if(faltan(["g1","g2"],"res1"))return;
     var g1=$("g1").value,g2=$("g2").value,c=cruce(g1,g2);
     var gen=cuenta(c.celdas,function(g){return g});
     var fen=cuenta(c.celdas,fenDom);
-    var h='<div class="resultado"><h3>Resultado del cruce '+g1+' × '+g2+'</h3>'+
+    var h='<div class="resultado"><h2>Resultado del cruce '+g1+' × '+g2+'</h2>'+
       tablaPunnett(c,'Cuadro de Punnett (gametos del progenitor 1 a la izquierda, del progenitor 2 arriba)')+
       '<h3>Genotipos de la descendencia</h3>'+lista(gen,4)+
       '<h3>Fenotipos de la descendencia</h3>'+lista(fen,4)+
-      '<p>Compara con tu predicción. Si no coincide, anota en la ficha qué esperabas, qué ha salido y cómo lo corriges.</p></div>';
+      REVISA+explica(['Cada descendiente recibe un alelo de cada progenitor.',
+        (g1==="AA"||g2==="AA")?'No puede salir el fenotipo recesivo: un progenitor AA siempre transmite A, que es dominante.':'Puede salir el fenotipo recesivo (aa): los dos progenitores pueden transmitir el alelo a.'])+'</div>';
     $("res1").innerHTML=h;
   }
 
   /* ---------- Panel 2 ---------- */
   function sim2(){
+    if(faltan($("usarRh").checked?["abo1","abo2","rh1","rh2"]:["abo1","abo2"],"res2"))return;
     var a1=$("abo1").value,a2=$("abo2").value,usar=$("usarRh").checked;
     var cA=cruce(a1,a2);
     var gA=cuenta(cA.celdas,function(g){return g}),fA=cuenta(cA.celdas,fenABO);
-    var h='<div class="resultado"><h3>Gen del grupo sanguíneo (ABO): '+a1+' × '+a2+'</h3>'+
+    var h='<div class="resultado"><h2>Gen del grupo sanguíneo (ABO): '+a1+' × '+a2+'</h2>'+
       tablaPunnett(cA,'Cuadro de Punnett del gen ABO')+
       '<h3>Genotipos ABO de la descendencia</h3>'+lista(gA,4)+
       '<h3>Grupos sanguíneos (sin tener en cuenta el Rh)</h3>'+lista(fA,4);
@@ -190,7 +207,10 @@
       h+='<h3>Grupo sanguíneo completo (los dos genes a la vez)</h3>'+lista({c:comb,orden:ord},16)+
          '<p>Cada gen se hereda por separado, por eso se multiplican las probabilidades (4 × 4 = 16 combinaciones).</p>';
     }
-    h+='<p>Compara con tu predicción. Si no coincide, anota en la ficha qué esperabas, qué ha salido y cómo lo corriges.</p></div>';
+    var por=['Cada descendiente recibe un alelo ABO de cada progenitor. A y B son codominantes; O solo se manifiesta en OO.',
+      (a1.indexOf("O")>=0&&a2.indexOf("O")>=0)?'Puede salir el grupo O: los dos progenitores pueden transmitir O.':'No puede salir el grupo O: al menos un progenitor no tiene ningún alelo O.'];
+    if(usar)por.push((r1.indexOf("r")>=0&&r2.indexOf("r")>=0)?'Puede salir Rh−: los dos progenitores pueden transmitir r.':'No puede salir Rh−: al menos un progenitor es RR y siempre transmite R.');
+    h+=REVISA+explica(por)+'</div>';
     $("res2").innerHTML=h;
   }
   function actualizaRh(){
@@ -201,6 +221,7 @@
   /* ---------- Panel 3 (reto) ---------- */
   var GEN={A:["AA","AO"],B:["BB","BO"],AB:["AB"],O:["OO"]};
   function sim3(){
+    if(faltan(["f1","f2","fh"],"res3"))return;
     var f1=$("f1").value,f2=$("f2").value,fh=$("fh").value,out=[];
     GEN[f1].forEach(function(g1){GEN[f2].forEach(function(g2){
       var c=cruce(g1,g2),n=0;
@@ -208,7 +229,7 @@
       out.push({g1:g1,g2:g2,n:n});
     })});
     var posibles=out.filter(function(o){return o.n>0});
-    var h='<div class="resultado"><h3>Progenitores '+f1+' y '+f2+', hijo o hija del grupo '+fh+'</h3>';
+    var h='<div class="resultado"><h2>Progenitores '+f1+' y '+f2+', hijo o hija del grupo '+fh+'</h2>';
     if(!posibles.length){
       h+='<p><strong>No es posible</strong> con ningún genotipo de los progenitores.</p>';
     }else{
@@ -218,7 +239,8 @@
       var imp=out.filter(function(o){return o.n===0});
       if(imp.length){h+='<p>Con estas parejas <strong>no</strong> puede ocurrir: '+imp.map(function(o){return o.g1+' × '+o.g2}).join(', ')+'.</p>'}
     }
-    h+='<p>Comprueba cada pareja en la pestaña 2 y explica con tus palabras por qué ocurre.</p></div>';
+    var REGLA={A:'Para ser del grupo A hay que recibir al menos un alelo A y ningún B.',B:'Para ser del grupo B hay que recibir al menos un alelo B y ningún A.',AB:'Para ser AB hay que recibir A de un progenitor y B del otro.',O:'Para ser O hay que recibir un alelo O de cada progenitor.'};
+    h+='<p>Comprueba cada pareja en la pestaña 2 y explica con tus palabras por qué ocurre.</p>'+explica([REGLA[fh]])+'</div>';
     $("res3").innerHTML=h;
   }
 
