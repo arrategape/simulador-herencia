@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de herencia</title>
+<style>
+  :root{
+    --fondo:#ffffff; --texto:#1a1a1a; --suave:#f3f5f8; --borde:#9aa5b5;
+    --acento:#0b4f9e; --acento-texto:#ffffff; --ok:#0a5c2b; --aviso:#7a3b00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5;color:var(--texto);background:var(--fondo)}
+  h1{font-size:1.4rem;margin:0 0 4px}
+  h2{font-size:1.15rem;margin:20px 0 8px}
+  p{margin:6px 0}
+  .nota{background:var(--suave);border-left:4px solid var(--acento);padding:8px 12px;border-radius:4px}
+  [role=tablist]{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;border-bottom:2px solid var(--acento)}
+  [role=tab]{font:inherit;padding:10px 14px;border:2px solid var(--borde);border-bottom:none;background:var(--suave);color:var(--texto);border-radius:8px 8px 0 0;cursor:pointer}
+  [role=tab][aria-selected=true]{background:var(--acento);color:var(--acento-texto);border-color:var(--acento);font-weight:bold}
+  [role=tabpanel]{padding:12px 0}
+  fieldset{border:1px solid var(--borde);border-radius:8px;margin:10px 0;padding:10px 14px}
+  legend{font-weight:bold;padding:0 6px}
+  label{display:block;margin:8px 0 2px;font-weight:bold}
+  select{font:inherit;padding:8px 10px;min-width:190px;border:2px solid var(--borde);border-radius:6px;background:#fff;color:var(--texto)}
+  .fila{display:flex;gap:18px;flex-wrap:wrap}
+  .col{flex:1 1 230px}
+  button.accion{font:inherit;font-weight:bold;padding:10px 18px;margin:10px 8px 4px 0;border-radius:6px;border:2px solid var(--acento);background:var(--acento);color:var(--acento-texto);cursor:pointer}
+  button.sec{background:#fff;color:var(--acento)}
+  :focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+  table{border-collapse:collapse;margin:8px 0}
+  caption{text-align:left;font-weight:bold;padding:4px 0}
+  th,td{border:2px solid var(--borde);padding:8px 14px;text-align:center;min-width:64px}
+  th{background:var(--suave)}
+  .resultado{margin-top:14px;padding:4px 12px 10px;border:2px solid var(--ok);border-radius:8px}
+  .resultado h3{margin:10px 0 4px;font-size:1.05rem;color:var(--ok)}
+  ul{margin:4px 0 4px 20px;padding:0}
+  .vacio{color:#444;font-style:italic}
+  .pie{margin-top:22px;font-size:.85rem;color:#333;border-top:1px solid var(--borde);padding-top:8px}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Simulador de herencia</h1>
+  <p>Primero escribe tu predicción en la ficha. Después elige los genotipos de los progenitores y pulsa <strong>Simular cruce</strong> para comprobarla.</p>
+
+  <div role="tablist" aria-label="Tipo de simulación">
+    <button role="tab" id="tab1" aria-selected="true" aria-controls="panel1" type="button">1. Dominancia y recesividad</button>
+    <button role="tab" id="tab2" aria-selected="false" aria-controls="panel2" tabindex="-1" type="button">2. Grupos sanguíneos (ABO y Rh)</button>
+    <button role="tab" id="tab3" aria-selected="false" aria-controls="panel3" tabindex="-1" type="button">3. El reto: ¿qué genotipos son posibles?</button>
+  </div>
+
+  <!-- PANEL 1 -->
+  <section role="tabpanel" id="panel1" aria-labelledby="tab1">
+    <p class="nota">Un gen con dos alelos. <strong>A</strong> es el alelo dominante y <strong>a</strong> el recesivo. Ejemplo: en el guisante, semilla amarilla (A) y semilla verde (a).</p>
+    <div class="fila">
+      <div class="col"><fieldset><legend>Progenitor 1</legend>
+        <label for="g1">Genotipo</label>
+        <select id="g1"><option>AA</option><option selected>Aa</option><option>aa</option></select>
+      </fieldset></div>
+      <div class="col"><fieldset><legend>Progenitor 2</legend>
+        <label for="g2">Genotipo</label>
+        <select id="g2"><option>AA</option><option selected>Aa</option><option>aa</option></select>
+      </fieldset></div>
+    </div>
+    <button type="button" class="accion" id="simular1">Simular cruce</button>
+    <button type="button" class="accion sec" id="limpiar1">Borrar resultado</button>
+    <div id="res1" aria-live="polite"></div>
+  </section>
+
+  <!-- PANEL 2 -->
+  <section role="tabpanel" id="panel2" aria-labelledby="tab2" class="oculto">
+    <p class="nota">Los grupos sanguíneos dependen de <strong>dos genes distintos</strong>. El gen ABO tiene tres alelos: <strong>A</strong> y <strong>B</strong> son codominantes y <strong>O</strong> es recesivo. El gen del factor Rh tiene dos alelos: <strong>R</strong> (Rh+, dominante) y <strong>r</strong> (Rh−, recesivo). Es un modelo simplificado.</p>
+    <div class="fila">
+      <div class="col"><fieldset><legend>Progenitor 1</legend>
+        <label for="abo1">Genotipo del grupo (ABO)</label>
+        <select id="abo1"><option>AA</option><option selected>AO</option><option>BB</option><option>BO</option><option>AB</option><option>OO</option></select>
+        <label for="rh1" class="rhcampo">Genotipo del factor Rh</label>
+        <select id="rh1" class="rhcampo"><option>RR</option><option selected>Rr</option><option>rr</option></select>
+      </fieldset></div>
+      <div class="col"><fieldset><legend>Progenitor 2</legend>
+        <label for="abo2">Genotipo del grupo (ABO)</label>
+        <select id="abo2"><option>AA</option><option>AO</option><option>BB</option><option selected>BO</option><option>AB</option><option>OO</option></select>
+        <label for="rh2" class="rhcampo">Genotipo del factor Rh</label>
+        <select id="rh2" class="rhcampo"><option>RR</option><option selected>Rr</option><option>rr</option></select>
+      </fieldset></div>
+    </div>
+    <p><label style="display:inline"><input type="checkbox" id="usarRh" checked> Incluir también el factor Rh</label></p>
+    <button type="button" class="accion" id="simular2">Simular cruce</button>
+    <button type="button" class="accion sec" id="limpiar2">Borrar resultado</button>
+    <div id="res2" aria-live="polite"></div>
+  </section>
+
+  <!-- PANEL 3 -->
+  <section role="tabpanel" id="panel3" aria-labelledby="tab3" class="oculto">
+    <p class="nota">Elige el grupo sanguíneo de los dos progenitores y el del hijo o la hija. El simulador te dice con qué genotipos de los progenitores es posible, y con qué probabilidad. Ejemplo del reto: progenitores A y B, hijo O.</p>
+    <div class="fila">
+      <div class="col"><label for="f1">Grupo del progenitor 1</label>
+        <select id="f1"><option selected>A</option><option>B</option><option>AB</option><option>O</option></select></div>
+      <div class="col"><label for="f2">Grupo del progenitor 2</label>
+        <select id="f2"><option>A</option><option selected>B</option><option>AB</option><option>O</option></select></div>
+      <div class="col"><label for="fh">Grupo del hijo o la hija</label>
+        <select id="fh"><option>A</option><option>B</option><option>AB</option><option selected>O</option></select></div>
+    </div>
+    <button type="button" class="accion" id="simular3">Buscar genotipos posibles</button>
+    <button type="button" class="accion sec" id="limpiar3">Borrar resultado</button>
+    <div id="res3" aria-live="polite"></div>
+  </section>
+
+  <p class="pie">Material propio para una experiencia digital de aprendizaje de Biología y Geología (4.º ESO). No recoge ni envía ningún dato. Funciona sin conexión a Internet. Licencia: CC BY-SA 4.0.</p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var pct=function(n,t){return (100*n/t).toLocaleString('es-ES',{maximumFractionDigits:2})+" %"};
+
+  /* ---------- Funciones genéticas ---------- */
+  function gametos(g){return [g.charAt(0),g.charAt(1)]}
+  function ordena(a,b){return a<b?a+b:b+a}           // A<B<O y R<r, a<... (mayúscula antes que minúscula)
+  function cruce(g1,g2){
+    var x=gametos(g1),y=gametos(g2),celdas=[];
+    for(var i=0;i<2;i++){celdas.push([]);for(var j=0;j<2;j++){celdas[i].push(ordena(x[i],y[j]))}}
+    return {x:x,y:y,celdas:celdas};
+  }
+  function fenABO(g){var A=g.indexOf("A")>=0,B=g.indexOf("B")>=0;return A&&B?"AB":A?"A":B?"B":"O"}
+  function fenRh(g){return g.indexOf("R")>=0?"Rh+":"Rh−"}
+  function fenDom(g){return g.indexOf("A")>=0?"dominante (A)":"recesivo (a)"}
+  function cuenta(celdas,f){
+    var c={},orden=[];
+    celdas.forEach(function(fila){fila.forEach(function(g){var k=f(g);if(!(k in c)){c[k]=0;orden.push(k)}c[k]++})});
+    return {c:c,orden:orden};
+  }
+  function tablaPunnett(c,titulo){
+    var h='<table><caption>'+titulo+'</caption><thead><tr><td></td>';
+    c.y.forEach(function(a){h+='<th scope="col">'+a+'</th>'});
+    h+='</tr></thead><tbody>';
+    c.celdas.forEach(function(fila,i){
+      h+='<tr><th scope="row">'+c.x[i]+'</th>';
+      fila.forEach(function(g){h+='<td>'+g+'</td>'});
+      h+='</tr>';
+    });
+    return h+'</tbody></table>';
+  }
+  function lista(cn,total,pref){
+    var o=cn.orden.slice().sort();
+    var h='<ul>';
+    o.forEach(function(k){h+='<li>'+(pref||'')+k+': '+pct(cn.c[k],total)+'</li>'});
+    return h+'</ul>';
+  }
+
+  /* ---------- Panel 1 ---------- */
+  function sim1(){
+    var g1=$("g1").value,g2=$("g2").value,c=cruce(g1,g2);
+    var gen=cuenta(c.celdas,function(g){return g});
+    var fen=cuenta(c.celdas,fenDom);
+    var h='<div class="resultado"><h3>Resultado del cruce '+g1+' × '+g2+'</h3>'+
+      tablaPunnett(c,'Cuadro de Punnett (gametos del progenitor 1 a la izquierda, del progenitor 2 arriba)')+
+      '<h3>Genotipos de la descendencia</h3>'+lista(gen,4)+
+      '<h3>Fenotipos de la descendencia</h3>'+lista(fen,4)+
+      '<p>Compara con tu predicción. Si no coincide, anota en la ficha qué esperabas, qué ha salido y cómo lo corriges.</p></div>';
+    $("res1").innerHTML=h;
+  }
+
+  /* ---------- Panel 2 ---------- */
+  function sim2(){
+    var a1=$("abo1").value,a2=$("abo2").value,usar=$("usarRh").checked;
+    var cA=cruce(a1,a2);
+    var gA=cuenta(cA.celdas,function(g){return g}),fA=cuenta(cA.celdas,fenABO);
+    var h='<div class="resultado"><h3>Gen del grupo sanguíneo (ABO): '+a1+' × '+a2+'</h3>'+
+      tablaPunnett(cA,'Cuadro de Punnett del gen ABO')+
+      '<h3>Genotipos ABO de la descendencia</h3>'+lista(gA,4)+
+      '<h3>Grupos sanguíneos (sin tener en cuenta el Rh)</h3>'+lista(fA,4);
+    if(usar){
+      var r1=$("rh1").value,r2=$("rh2").value,cR=cruce(r1,r2);
+      var gR=cuenta(cR.celdas,function(g){return g}),fR=cuenta(cR.celdas,fenRh);
+      h+='<h3>Gen del factor Rh: '+r1+' × '+r2+'</h3>'+
+        tablaPunnett(cR,'Cuadro de Punnett del gen Rh')+
+        '<h3>Genotipos Rh de la descendencia</h3>'+lista(gR,4)+
+        '<h3>Factor Rh de la descendencia</h3>'+lista(fR,4);
+      var comb={},ord=[];
+      cA.celdas.forEach(function(f1){f1.forEach(function(x){
+        cR.celdas.forEach(function(f2){f2.forEach(function(y){
+          var k=fenABO(x)+(fenRh(y)==="Rh+"?"+":"−");
+          if(!(k in comb)){comb[k]=0;ord.push(k)}comb[k]++;
+        })})
+      })});
+      h+='<h3>Grupo sanguíneo completo (los dos genes a la vez)</h3>'+lista({c:comb,orden:ord},16)+
+         '<p>Cada gen se hereda por separado, por eso se multiplican las probabilidades (4 × 4 = 16 combinaciones).</p>';
+    }
+    h+='<p>Compara con tu predicción. Si no coincide, anota en la ficha qué esperabas, qué ha salido y cómo lo corriges.</p></div>';
+    $("res2").innerHTML=h;
+  }
+  function actualizaRh(){
+    var m=$("usarRh").checked;
+    Array.prototype.forEach.call(document.querySelectorAll(".rhcampo"),function(e){e.style.display=m?"":"none"});
+  }
+
+  /* ---------- Panel 3 (reto) ---------- */
+  var GEN={A:["AA","AO"],B:["BB","BO"],AB:["AB"],O:["OO"]};
+  function sim3(){
+    var f1=$("f1").value,f2=$("f2").value,fh=$("fh").value,out=[];
+    GEN[f1].forEach(function(g1){GEN[f2].forEach(function(g2){
+      var c=cruce(g1,g2),n=0;
+      c.celdas.forEach(function(fila){fila.forEach(function(g){if(fenABO(g)===fh)n++})});
+      out.push({g1:g1,g2:g2,n:n});
+    })});
+    var posibles=out.filter(function(o){return o.n>0});
+    var h='<div class="resultado"><h3>Progenitores '+f1+' y '+f2+', hijo o hija del grupo '+fh+'</h3>';
+    if(!posibles.length){
+      h+='<p><strong>No es posible</strong> con ningún genotipo de los progenitores.</p>';
+    }else{
+      h+='<p><strong>Sí es posible</strong> con estas parejas de genotipos:</p><ul>';
+      posibles.forEach(function(o){h+='<li>'+o.g1+' × '+o.g2+': probabilidad de '+pct(o.n,4)+' en cada hijo.</li>'});
+      h+='</ul>';
+      var imp=out.filter(function(o){return o.n===0});
+      if(imp.length){h+='<p>Con estas parejas <strong>no</strong> puede ocurrir: '+imp.map(function(o){return o.g1+' × '+o.g2}).join(', ')+'.</p>'}
+    }
+    h+='<p>Comprueba cada pareja en la pestaña 2 y explica con tus palabras por qué ocurre.</p></div>';
+    $("res3").innerHTML=h;
+  }
+
+  /* ---------- Pestañas (teclado: flechas, inicio, fin) ---------- */
+  var tabs=[$("tab1"),$("tab2"),$("tab3")],panels=[$("panel1"),$("panel2"),$("panel3")];
+  function selecciona(i,foco){
+    tabs.forEach(function(t,k){
+      var s=k===i;t.setAttribute("aria-selected",s);t.tabIndex=s?0:-1;
+      panels[k].classList.toggle("oculto",!s);
+    });
+    if(foco)tabs[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){selecciona(i,false)});
+    t.addEventListener("keydown",function(e){
+      var n=null;
+      if(e.key==="ArrowRight")n=(i+1)%3;
+      else if(e.key==="ArrowLeft")n=(i+2)%3;
+      else if(e.key==="Home")n=0;
+      else if(e.key==="End")n=2;
+      if(n!==null){e.preventDefault();selecciona(n,true)}
+    });
+  });
+
+  $("simular1").addEventListener("click",sim1);
+  $("simular2").addEventListener("click",sim2);
+  $("simular3").addEventListener("click",sim3);
+  $("limpiar1").addEventListener("click",function(){$("res1").innerHTML=""});
+  $("limpiar2").addEventListener("click",function(){$("res2").innerHTML=""});
+  $("limpiar3").addEventListener("click",function(){$("res3").innerHTML=""});
+  $("usarRh").addEventListener("change",function(){actualizaRh();$("res2").innerHTML=""});
+  actualizaRh();
+})();
+</script>
+</body>
+</html>
